@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Ecology: Species Interactions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .match-btn.selected {
+            ring: 4px;
+            ring-color: #3b82f6;
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+            transform: scale(1.02);
+        }
+        .match-btn.matched {
+            background-color: #dcfce3;
+            border-color: #22c55e;
+            color: #166534;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        .match-btn {
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen pb-12">
+
+    <!-- Header -->
+    <header class="bg-emerald-700 text-white shadow-md py-8 mb-8">
+        <div class="max-w-4xl mx-auto px-4">
+            <h1 class="text-3xl font-bold mb-2"><i class="fas fa-leaf mr-2"></i> Community Ecology Interactions</h1>
+            <p class="text-emerald-100 text-lg">Interactive tasks based on Campbell Biology: Interactions Between Species.</p>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 space-y-8">
+
+        <!-- Task 1: Classification -->
+        <section class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+            <div class="border-b pb-4 mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Task 1: Classify the Interaction</h2>
+                <p class="text-gray-600 mt-2">Select the correct fitness effect and the ecological term for each scenario described in the text.</p>
+            </div>
+
+            <div class="space-y-6" id="task1-container">
+                <!-- Scenario 1 -->
+                <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                    <p class="font-medium text-gray-800 mb-3">1. Acacia trees provide hollow thorns for shelter and nectar for food. In return, Pseudomyrmex ants attack herbivores and clear vegetation around the tree.</p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <select id="t1-s1-effect" class="block w-full sm:w-1/3 rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 p-2 border">
+                            <option value="">-- Select Effect --</option>
+                            <option value="++">+/+ (Both benefit)</option>
+                            <option value="+-">+/- (One benefits, one harmed)</option>
+                            <option value="+0">+/0 (One benefits, one unaffected)</option>
+                        </select>
+                        <select id="t1-s1-term" class="block w-full sm:w-1/3 rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 p-2 border">
+                            <option value="">-- Select Term --</option>
+                            <option value="mutualism">Mutualism</option>
+                            <option value="commensalism">Commensalism</option>
+                            <option value="parasitism">Parasitism</option>
+                            <option value="herbivory">Herbivory</option>
+                        </select>
+                        <div class="status-icon hidden flex items-center justify-center w-10"><i class="fas fa-check text-green-500 text-xl"></i></div>
+                    </div>
+                </div>
+
+                <!-- Scenario 2 -->
+                <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                    <p class="font-medium text-gray-800 mb-3">2. Cattle egrets follow grazing African buffalo, eating the insects that the buffalo flush out of the grass as they move. The buffalo are generally unaffected.</p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <select id="t1-s2-effect" class="block w-full sm:w-1/3 rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 p-2 border">
+                            <option value="">-- Select Effect --</option>
+                            <option value="++">+/+ (Both benefit)</option>
+                            <option value="+-">+/- (One benefits, one harmed)</option>
+                            <option value="+0">+/0 (One benefits, one unaffected)</option>
+                        </select>
+                        <select id="t1-s2-term" class="block w-full sm:w-1/3 rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 p-2 border">
+                            <option value="">-- Select Term --</option>
+                            <option value="mutualism">Mutualism</option>
+                            <option value="commensalism">Commensalism</option>
+                            <option value="predation">Predation</option>
+                            <option value="herbivory">Herbivory</option>
+                        </select>
+                        <div class="status-icon hidden flex items-center justify-center w-10"><i class="fas fa-check text-green-500 text-xl"></i></div>
+                    </div>
+                </div>
+
+                <!-- Scenario 3 -->
+                <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                    <p class="font-medium text-gray-800 mb-3">3. A West Indian manatee grazes on Hydrilla (an aquatic plant) in Florida.</p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <select id="t1-s3-effect" class="block w-full sm:w-1/3 rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 p-2 border">
+                            <option value="">-- Select Effect --</option>
+                            <option value="++">+/+ (Both benefit)</option>
+                            <option value="+-">+/- (One benefits, one harmed)</option>
+                            <option value="+0">+/0 (One benefits, one unaffected)</option>
+                        </select>
+                        <select id="t1-s3-term" class="block w-full sm:w-1/3 rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 p-2 border">
+                            <option value="">-- Select Term --</option>
+                            <option value="mutualism">Mutualism</option>
+                            <option value="commensalism">Commensalism</option>
+                            <option value="parasitism">Parasitism</option>
+                            <option value="herbivory">Herbivory</option>
+                        </select>
+                        <div class="status-icon hidden flex items-center justify-center w-10"><i class="fas fa-check text-green-500 text-xl"></i></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-6 flex items-center">
+                <button onclick="checkTask1()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-6 rounded shadow transition duration-200">Check Answers</button>
+                <p id="t1-feedback" class="ml-4 font-medium"></p>
+            </div>
+        </section>
+
+        <!-- Task 2: Matcher -->
+        <section class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+            <div class="border-b pb-4 mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Task 2: Defensive Adaptations Matcher</h2>
+                <p class="text-gray-600 mt-2">Tap an organism on the left, then tap its corresponding defense mechanism on the right to match them.</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-8">
+                <!-- Organisms -->
+                <div class="flex-1 space-y-3" id="matcher-left">
+                    <button class="match-btn block w-full text-left px-4 py-3 border-2 border-gray-200 rounded-lg font-medium text-gray-700 hover:bg-gray-50" data-side="left" data-id="1">A. Poison dart frog</button>
+                    <button class="match-btn block w-full text-left px-4 py-3 border-2 border-gray-200 rounded-lg font-medium text-gray-700 hover:bg-gray-50" data-side="left" data-id="2">B. Canyon tree frog</button>
+                    <button class="match-btn block w-full text-left px-4 py-3 border-2 border-gray-200 rounded-lg font-medium text-gray-700 hover:bg-gray-50" data-side="left" data-id="3">C. Cuckoo bee & Yellow jacket</button>
+                    <button class="match-btn block w-full text-left px-4 py-3 border-2 border-gray-200 rounded-lg font-medium text-gray-700 hover:bg-gray-50" data-side="left" data-id="4">D. Harmless hawkmoth larva</button>
+                    <button class="match-btn block w-full text-left px-4 py-3 border-2 border-gray-200 rounded-lg font-medium text-gray-700 hover:bg-gray-50" data-side="left" data-id="5">E. Porcupine</button>
+                </div>
+                
+                <!-- Mechanisms -->
+                <div class="flex-1 space-y-3" id="matcher-right">
+                    <button class="match-btn block w-full text-left px-4 py-3 border-2 border-gray-200 rounded-lg font-medium text-gray-700 hover:bg-gray-50" data-side="right" data-match="2">Cryptic coloration (camouflage)</button>
+                    <button class="match-btn block w-full text-left px-4 py-3 border-2 border-gray-200 rounded-lg font-medium text-gray-700 hover:bg-gray-50" data-side="right" data-match="4">Batesian mimicry (mimics harmful species)</button>
+                    <button class="match-btn block w-full text-left px-4 py-3 border-2 border-gray-200 rounded-lg font-medium text-gray-700 hover:bg-gray-50" data-side="right" data-match="1">Aposematic coloration (warning colors)</button>
+                    <button class="match-btn block w-full text-left px-4 py-3 border-2 border-gray-200 rounded-lg font-medium text-gray-700 hover:bg-gray-50" data-side="right" data-match="5">Mechanical defense</button>
+                    <button class="match-btn block w-full text-left px-4 py-3 border-2 border-gray-200 rounded-lg font-medium text-gray-700 hover:bg-gray-50" data-side="right" data-match="3">Müllerian mimicry (two harmful species mimic)</button>
+                </div>
+            </div>
+            
+            <div class="mt-6 flex items-center justify-between">
+                <p id="t2-feedback" class="font-medium text-gray-600">0 / 5 Matched</p>
+                <button onclick="resetMatcher()" class="text-emerald-600 hover:text-emerald-800 font-medium text-sm underline">Reset Matches</button>
+            </div>
+        </section>
+
+        <!-- Task 3: Quiz -->
+        <section class="bg-white rounded-xl shadow-sm p-6 border border-gray-200 mb-12">
+            <div class="border-b pb-4 mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Task 3: Concept & Data Check</h2>
+                <p class="text-gray-600 mt-2">Answer the following questions based on the text and graphs provided.</p>
+            </div>
+
+            <div class="space-y-8" id="quiz-container">
+                
+                <!-- Graph Insertion -->
+                <div class="mb-2 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <h3 class="text-center font-bold text-gray-700 mb-4">Figure 54.5: Character Displacement</h3>
+                    <svg viewBox="0 0 600 400" class="w-full h-auto max-w-2xl mx-auto bg-white border border-gray-300 shadow-sm rounded-md">
+                        <!-- Grid and Axes -->
+                        <line x1="50" y1="350" x2="550" y2="350" stroke="black" stroke-width="2"/>
+                        <text x="300" y="390" text-anchor="middle" font-size="14" font-weight="bold" font-family="sans-serif">Beak depth (mm)</text>
+                        
+                        <text x="100" y="370" text-anchor="middle" font-size="12" font-family="sans-serif">8</text>
+                        <text x="200" y="370" text-anchor="middle" font-size="12" font-family="sans-serif">10</text>
+                        <text x="300" y="370" text-anchor="middle" font-size="12" font-family="sans-serif">12</text>
+                        <text x="400" y="370" text-anchor="middle" font-size="12" font-family="sans-serif">14</text>
+                        <text x="500" y="370" text-anchor="middle" font-size="12" font-family="sans-serif">16</text>
+                        
+                        <!-- Graph 1: Los Hermanos -->
+                        <line x1="50" y1="130" x2="550" y2="130" stroke="#e5e7eb" stroke-width="2"/>
+                        <text x="45" y="130" text-anchor="end" font-size="12" font-family="sans-serif">0</text>
+                        <text x="45" y="80" text-anchor="end" font-size="12" font-family="sans-serif">30</text>
+                        <text x="45" y="30" text-anchor="end" font-size="12" font-family="sans-serif">60</text>
+                        <text x="420" y="40" font-style="italic" font-size="14" font-family="sans-serif">G. fuliginosa</text>
+                        <text x="420" y="60" font-size="12" fill="#4b5563" font-family="sans-serif">Los Hermanos (Allopatric)</text>
+                        <path d="M 50 130 L 100 120 L 150 30 L 200 110 L 250 130" fill="#3b82f6" opacity="0.6" stroke="#2563eb" stroke-width="2"/>
+
+                        <!-- Graph 2: Daphne -->
+                        <line x1="50" y1="240" x2="550" y2="240" stroke="#e5e7eb" stroke-width="2"/>
+                        <text x="45" y="240" text-anchor="end" font-size="12" font-family="sans-serif">0</text>
+                        <text x="45" y="190" text-anchor="end" font-size="12" font-family="sans-serif">30</text>
+                        <text x="45" y="140" text-anchor="end" font-size="12" font-family="sans-serif">60</text>
+                        <text x="420" y="150" font-style="italic" font-size="14" font-family="sans-serif">G. fortis</text>
+                        <text x="420" y="170" font-size="12" fill="#4b5563" font-family="sans-serif">Daphne (Allopatric)</text>
+                        <path d="M 150 240 L 200 220 L 250 140 L 300 200 L 350 240" fill="#ef4444" opacity="0.6" stroke="#dc2626" stroke-width="2"/>
+
+                        <!-- Graph 3: Sympatric -->
+                        <line x1="50" y1="350" x2="550" y2="350" stroke="#e5e7eb" stroke-width="2"/>
+                        <text x="45" y="350" text-anchor="end" font-size="12" font-family="sans-serif">0</text>
+                        <text x="45" y="300" text-anchor="end" font-size="12" font-family="sans-serif">30</text>
+                        <text x="45" y="250" text-anchor="end" font-size="12" font-family="sans-serif">60</text>
+                        <text x="420" y="260" font-size="12" fill="#4b5563" font-family="sans-serif">Floreana, San Cristóbal</text>
+                        <text x="420" y="275" font-size="12" font-weight="bold" fill="#4b5563" font-family="sans-serif">(Sympatric populations)</text>
+                        
+                        <!-- Shifted G. fuliginosa -->
+                        <path d="M 50 350 L 75 330 L 100 250 L 125 330 L 150 350" fill="#3b82f6" opacity="0.6" stroke="#2563eb" stroke-width="2"/>
+                        <!-- Shifted G. fortis -->
+                        <path d="M 250 350 L 300 330 L 350 260 L 400 330 L 450 350" fill="#ef4444" opacity="0.6" stroke="#dc2626" stroke-width="2"/>
+                        
+                        <!-- Y axis label -->
+                        <g transform="translate(15, 190)">
+                            <text x="0" y="0" transform="rotate(-90)" text-anchor="middle" font-size="14" font-weight="bold" font-family="sans-serif">Percentage of individuals</text>
+                        </g>
+                    </svg>
+                    <p class="text-sm text-gray-500 mt-3 text-center">Adapted from Campbell Biology. The graph shows beak depths of two Galapagos finch species in allopatric (separate) and sympatric (shared) populations.</p>
+                </div>
+
+                <!-- Q1 -->
+                <div class="quiz-question" data-answer="b">
+                    <p class="font-semibold text-lg text-gray-800 mb-3">1. According to the "Character Displacement" graph (Fig 54.5), what happens to the beak depths of <i class="italic">G. fuliginosa</i> and <i class="italic">G. fortis</i> when their populations are sympatric (living together)?</p>
+                    <div class="space-y-2 ml-2">
+                        <label class="flex items-center space-x-3 cursor-pointer p-2 rounded hover:bg-gray-50">
+                            <input type="radio" name="q1" value="a" class="form-radio text-emerald-600 h-5 w-5">
+                            <span>They become identical to share the same food source.</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer p-2 rounded hover:bg-gray-50">
+                            <input type="radio" name="q1" value="b" class="form-radio text-emerald-600 h-5 w-5">
+                            <span>They diverge; one becomes shallower and the other deeper.</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer p-2 rounded hover:bg-gray-50">
+                            <input type="radio" name="q1" value="c" class="form-radio text-emerald-600 h-5 w-5">
+                            <span>They remain exactly the same as their allopatric populations.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="quiz-question" data-answer="c">
+                    <p class="font-semibold text-lg text-gray-800 mb-3">2. In the Cane Toad Scientific Skills Exercise (Part 1), what behavior did red-bellied black snakes from areas with cane toads exhibit compared to naive snakes?</p>
+                    <div class="space-y-2 ml-2">
+                        <label class="flex items-center space-x-3 cursor-pointer p-2 rounded hover:bg-gray-50">
+                            <input type="radio" name="q2" value="a" class="form-radio text-emerald-600 h-5 w-5">
+                            <span>They ate 100% of the cane toads offered.</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer p-2 rounded hover:bg-gray-50">
+                            <input type="radio" name="q2" value="b" class="form-radio text-emerald-600 h-5 w-5">
+                            <span>They stopped eating their native prey (frogs) entirely.</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer p-2 rounded hover:bg-gray-50">
+                            <input type="radio" name="q2" value="c" class="form-radio text-emerald-600 h-5 w-5">
+                            <span>0% of them ate the cane toads, suggesting they adapted to avoid the toxic prey.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="quiz-question" data-answer="a">
+                    <p class="font-semibold text-lg text-gray-800 mb-3">3. How does the black rush (<i class="italic">Juncus gerardii</i>) positively affect other plant species in New England salt marshes?</p>
+                    <div class="space-y-2 ml-2">
+                        <label class="flex items-center space-x-3 cursor-pointer p-2 rounded hover:bg-gray-50">
+                            <input type="radio" name="q3" value="a" class="form-radio text-emerald-600 h-5 w-5">
+                            <span>It shades the soil (lowering salt) and transports oxygen to its belowground tissues.</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer p-2 rounded hover:bg-gray-50">
+                            <input type="radio" name="q3" value="b" class="form-radio text-emerald-600 h-5 w-5">
+                            <span>It transfers carbohydrates directly to the roots of neighboring plants.</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer p-2 rounded hover:bg-gray-50">
+                            <input type="radio" name="q3" value="c" class="form-radio text-emerald-600 h-5 w-5">
+                            <span>It produces a chemical defense that repels local herbivores.</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 flex items-center">
+                <button onclick="checkTask3()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-6 rounded shadow transition duration-200">Submit Quiz</button>
+                <p id="t3-feedback" class="ml-4 font-medium"></p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // --- Task 1: Classification Logic ---
+        const task1Answers = {
+            's1': { effect: '++', term: 'mutualism' },
+            's2': { effect: '+0', term: 'commensalism' },
+            's3': { effect: '+-', term: 'herbivory' }
+        };
+
+        function checkTask1() {
+            let correctCount = 0;
+            
+            for (let i = 1; i <= 3; i++) {
+                const effectSelect = document.getElementById(`t1-s${i}-effect`);
+                const termSelect = document.getElementById(`t1-s${i}-term`);
+                const iconContainer = effectSelect.parentElement.querySelector('.status-icon');
+                
+                if (effectSelect.value === task1Answers[`s${i}`].effect && termSelect.value === task1Answers[`s${i}`].term) {
+                    correctCount++;
+                    effectSelect.classList.replace('border-gray-300', 'border-green-500');
+                    termSelect.classList.replace('border-gray-300', 'border-green-500');
+                    effectSelect.classList.replace('border-red-500', 'border-green-500');
+                    termSelect.classList.replace('border-red-500', 'border-green-500');
+                    iconContainer.classList.remove('hidden');
+                    iconContainer.innerHTML = '<i class="fas fa-check text-green-500 text-xl"></i>';
+                } else {
+                    effectSelect.classList.replace('border-gray-300', 'border-red-500');
+                    termSelect.classList.replace('border-gray-300', 'border-red-500');
+                    effectSelect.classList.replace('border-green-500', 'border-red-500');
+                    termSelect.classList.replace('border-green-500', 'border-red-500');
+                    iconContainer.classList.remove('hidden');
+                    iconContainer.innerHTML = '<i class="fas fa-times text-red-500 text-xl"></i>';
+                }
+            }
+
+            const feedback = document.getElementById('t1-feedback');
+            if (correctCount === 3) {
+                feedback.textContent = "Great job! All classifications are correct.";
+                feedback.className = "ml-4 font-medium text-green-600";
+            } else {
+                feedback.textContent = `You got ${correctCount} out of 3 right. Try again!`;
+                feedback.className = "ml-4 font-medium text-red-600";
+            }
+        }
+
+        // --- Task 2: Matcher Logic ---
+        let selectedItem = null;
+        let matchesFound = 0;
+
+        const leftButtons = document.querySelectorAll('#matcher-left .match-btn');
+        const rightButtons = document.querySelectorAll('#matcher-right .match-btn');
+
+        function handleMatchClick(e) {
+            const btn = e.target;
+            const side = btn.dataset.side;
+
+            // If already matched, do nothing
+            if (btn.classList.contains('matched')) return;
+
+            // If nothing is selected yet
+            if (!selectedItem) {
+                selectedItem = btn;
+                btn.classList.add('selected');
+                return;
+            }
+
+            // If clicking the same item, deselect it
+            if (selectedItem === btn) {
+                btn.classList.remove('selected');
+                selectedItem = null;
+                return;
+            }
+
+            // If clicking another item on the same side, switch selection
+            if (selectedItem.dataset.side === side) {
+                selectedItem.classList.remove('selected');
+                selectedItem = btn;
+                btn.classList.add('selected');
+                return;
+            }
+
+            // At this point, we have one left and one right. Let's check for a match.
+            let leftItem = selectedItem.dataset.side === 'left' ? selectedItem : btn;
+            let rightItem = selectedItem.dataset.side === 'right' ? selectedItem : btn;
+
+            if (leftItem.dataset.id === rightItem.dataset.match) {
+                // Match successful
+                leftItem.classList.remove('selected');
+                rightItem.classList.remove('selected');
+                leftItem.classList.add('matched');
+                rightItem.classList.add('matched');
+                
+                // Add checkmarks visually
+                leftItem.innerHTML = `<i class="fas fa-check-circle mr-2"></i>` + leftItem.innerHTML;
+                rightItem.innerHTML = `<i class="fas fa-check-circle mr-2"></i>` + rightItem.innerHTML;
+
+                matchesFound++;
+                document.getElementById('t2-feedback').textContent = `${matchesFound} / 5 Matched!`;
+                if(matchesFound === 5) {
+                    document.getElementById('t2-feedback').textContent = "Excellent! You found all the matching pairs.";
+                    document.getElementById('t2-feedback').classList.add('text-green-600');
+                }
+            } else {
+                // Match failed - shake animation
+                leftItem.classList.remove('selected');
+                rightItem.classList.remove('selected');
+                
+                btn.animate([
+                    { transform: 'translateX(0px)' },
+                    { transform: 'translateX(-5px)' },
+                    { transform: 'translateX(5px)' },
+                    { transform: 'translateX(0px)' }
+                ], { duration: 300 });
+            }
+            selectedItem = null;
+        }
+
+        leftButtons.forEach(btn => btn.addEventListener('click', handleMatchClick));
+        rightButtons.forEach(btn => btn.addEventListener('click', handleMatchClick));
+
+        function resetMatcher() {
+            selectedItem = null;
+            matchesFound = 0;
+            document.getElementById('t2-feedback').textContent = "0 / 5 Matched";
+            document.getElementById('t2-feedback').classList.remove('text-green-600');
+            
+            const allBtns = document.querySelectorAll('.match-btn');
+            allBtns.forEach(btn => {
+                btn.classList.remove('selected', 'matched');
+                // Remove the check icon if it exists
+                if(btn.innerHTML.includes('fa-check-circle')) {
+                    btn.innerHTML = btn.innerHTML.replace('<i class="fas fa-check-circle mr-2"></i>', '');
+                }
+            });
+        }
+
+        // --- Task 3: Quiz Logic ---
+        function checkTask3() {
+            const questions = document.querySelectorAll('.quiz-question');
+            let score = 0;
+
+            questions.forEach((q, index) => {
+                const correctAnswer = q.dataset.answer;
+                const selectedOption = q.querySelector('input[type="radio"]:checked');
+                
+                // Reset previous styles
+                q.querySelectorAll('label').forEach(label => {
+                    label.classList.remove('bg-red-50', 'bg-green-50', 'border', 'border-green-200', 'border-red-200');
+                });
+
+                if (selectedOption) {
+                    const label = selectedOption.closest('label');
+                    if (selectedOption.value === correctAnswer) {
+                        score++;
+                        label.classList.add('bg-green-50', 'border', 'border-green-200');
+                    } else {
+                        label.classList.add('bg-red-50', 'border', 'border-red-200');
+                        // Highlight the correct one
+                        q.querySelector(`input[value="${correctAnswer}"]`).closest('label').classList.add('bg-green-50', 'border', 'border-green-200');
+                    }
+                } else {
+                    // Highlight correct answer if none selected
+                     q.querySelector(`input[value="${correctAnswer}"]`).closest('label').classList.add('bg-green-50', 'border', 'border-green-200');
+                }
+            });
+
+            const feedback = document.getElementById('t3-feedback');
+            feedback.textContent = `You scored ${score} out of 3.`;
+            feedback.className = `ml-4 font-bold ${score === 3 ? 'text-green-600' : 'text-orange-600'}`;
+        }
+    </script>
+</body>
+</html>
